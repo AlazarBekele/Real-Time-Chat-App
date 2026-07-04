@@ -24,6 +24,14 @@ function Chatinput({ selectedConversation }) {
     if (!message.trim()) return;
     console.log(message);
 
+    const tempMessage = {
+      clientID: crypto.randomUUID(),
+      text: message,
+      senderId: auth.currentUser.uid,
+      createdAt: Date.now(),
+      status: "sending",
+    };
+
     await setDoc(doc(db, "chats", chatID), {
       participants: chatID,
       lastMessage: message,

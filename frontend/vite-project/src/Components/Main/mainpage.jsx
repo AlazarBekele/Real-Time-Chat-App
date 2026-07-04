@@ -15,7 +15,10 @@ function Mainpage() {
           <Navbar />
         </div>
         <div className="w-full h-[92%] flex justify-center itmes-center">
-          <Sidebar setSelectedConversation={setSelectedConversation} />
+          <Sidebar
+            setSelectedConversation={setSelectedConversation}
+            selectedConversation={selectedConversation}
+          />
           <Chatpage selectedConversation={selectedConversation} />
         </div>
       </div>
