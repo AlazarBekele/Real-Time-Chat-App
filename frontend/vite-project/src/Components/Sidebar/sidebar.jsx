@@ -113,10 +113,10 @@ function Sidebar({ setSelectedConversation, selectedConversation }) {
                 <span className="truncate text-sm font-bold text-gray-900">
                   {`${user.firstname} ${user.lastname}`}
                 </span>
-                <span>{`${user.l}`}</span>
+                {/* <span>{`${user.l}`}</span> */}
               </span>
               <span>
-                <LastMessageFun selectedConversation={selectedConversation} />
+                {/* <LastMessageFun selectedConversation={selectedConversation} /> */}
               </span>
             </span>
           </button>
