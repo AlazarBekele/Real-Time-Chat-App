@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { auth } from "../../../firebase/firebase";
 import { Icons } from "../../../assets/Icons/Icons";
 import { db } from "../../../firebase/firebase";
@@ -11,8 +11,12 @@ import {
   updateDoc,
 } from "firebase/firestore";
 
-function Chatinput({ selectedConversation }) {
-  const [message, setMessage] = useState("");
+function Chatinput({ selectedConversation, setMessages }) {
+  const [message, setMessagesInput] = useState("");
+
+  useEffect(() => {
+    setMessages([]);
+  }, [selectedConversation, setMessages]);
 
   const handelSend = async () => {
     // Participan Conversation
@@ -23,6 +27,17 @@ function Chatinput({ selectedConversation }) {
 
     if (!message.trim()) return;
     console.log(message);
+    setMessagesInput("");
+
+    const tempMessages = {
+      id: crypto.randomUUID(),
+      text: message,
+      chatID,
+      senderId: CurrentUser.uid,
+      createdAt: Date.now(),
+      status: "sending",
+    };
+    setMessages((prev) => [...prev, tempMessages]);
 
     await setDoc(doc(db, "chats", chatID), {
       participants: chatID,
@@ -57,7 +72,7 @@ function Chatinput({ selectedConversation }) {
             className="ps-5 bg-indigo-100 w-full p-2 rounded-lg outline-none"
             type="text"
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => setMessagesInput(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 handelSend();

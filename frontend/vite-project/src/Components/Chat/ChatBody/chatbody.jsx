@@ -3,8 +3,8 @@ import { db } from "../../../firebase/firebase";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { auth } from "../../../firebase/firebase";
 
-function Chatbody({ selectedConversation }) {
-  const [messages, setMessages] = useState([]);
+function Chatbody({ selectedConversation, messages }) {
+  const [fetchMessage, setfetchMessage] = useState([]);
   if (!selectedConversation) {
     return <h1>Select User!</h1>;
   }
@@ -13,6 +13,10 @@ function Chatbody({ selectedConversation }) {
   const ParticipantUser = selectedConversation;
   const chatID = [CurrentUser.uid, ParticipantUser.uid].sort().join("_");
 
+  // fillter the hook optimistic ui messages data
+  const tempMessagesForThisChat = messages.filter(
+    (messages) => messages.chatID == chatID,
+  );
   const q = query(
     collection(db, "chats", chatID, "messages"),
     orderBy("createdAt", "asc"),
@@ -24,7 +28,7 @@ function Chatbody({ selectedConversation }) {
         id: doc.id,
         ...doc.data(),
       }));
-      setMessages(chatMessages);
+      setfetchMessage(chatMessages);
     });
 
     return () => unsubscribe();
@@ -38,38 +42,34 @@ function Chatbody({ selectedConversation }) {
             Today
           </span>
         </div>
-        <div className="mt-auto flex flex-col gap-4 pb-2">
-          <div>
-            {messages.map((message) => (
+        <div className="mt-auto flex flex-col gap-4 pb-2 font-semibold text-lg">
+          {[...fetchMessage, ...tempMessagesForThisChat].map((message) => (
+            <div
+              key={message.id}
+              className={`flex ${
+                message.senderId === CurrentUser.uid
+                  ? "justify-end"
+                  : "justify-start"
+              }`}
+            >
               <div
-                key={message.id}
-                className={`flex ${
+                className={`max-w-[70%] rounded-lg px-4 py-2 shadow-md ${
                   message.senderId === CurrentUser.uid
-                    ? "justify-end"
-                    : "justify-start"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-white text-gray-800"
                 }`}
               >
-                <div
-                  className={`max-w-[70%] rounded-lg px-4 py-2 shadow-md ${
+                <p className="text-sm">{message.text}</p>
+                <span
+                  className={`mt-1 block text-xs ${
                     message.senderId === CurrentUser.uid
-                      ? "bg-indigo-600 text-white"
-                      : "bg-white text-gray-800"
+                      ? "text-gray-200"
+                      : "text-gray-500"
                   }`}
-                >
-                  <p className="text-sm">{message.text}</p>
-                  <span
-                    className={`mt-1 block text-xs ${
-                      message.senderId === CurrentUser.uid
-                        ? "text-gray-200"
-                        : "text-gray-500"
-                    }`}
-                  >
-                    {message.createdAt?.toDate().toLocaleTimeString()}
-                  </span>
-                </div>
+                ></span>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
 
           <div className="flex justify-start">
             <div className="flex items-center gap-1 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">

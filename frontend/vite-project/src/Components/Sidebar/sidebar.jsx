@@ -1,11 +1,17 @@
 import { Icons } from "../../assets/Icons/Icons.jsx";
 import { useState, useEffect } from "react";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, getDoc, getDocs, query, where } from "firebase/firestore";
 import { db } from "../../firebase/firebase.js";
 import { auth } from "../../firebase/firebase.js";
+import LastMessageFun from "./Last Message Comp/lastmessage.jsx";
 
-function Sidebar({ setSelectedConversation }) {
+function Sidebar({ setSelectedConversation, selectedConversation }) {
   const [users, setUsers] = useState([]);
+
+  // Get Last Message
+  const [lastMessage, setLastMessage] = useState("");
+  const [selecterUID, setSelecterUID] = useState("");
+
   const DefaultProfile =
     "https://tse2.mm.bing.net/th/id/OIP.2WwhkFMbYJ0p02JO6S-rHQHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3";
 
@@ -18,12 +24,14 @@ function Sidebar({ setSelectedConversation }) {
         ...doc.data(),
       }));
 
+      // list all users except the current logged in
       const filteredUsers = userList.filter(
         (user) => user.uid !== auth.currentUser.uid,
       );
 
       setUsers(filteredUsers);
     };
+    console.log("Sidebar: ", users);
 
     getUsers();
   }, []);
@@ -105,6 +113,10 @@ function Sidebar({ setSelectedConversation }) {
                 <span className="truncate text-sm font-bold text-gray-900">
                   {`${user.firstname} ${user.lastname}`}
                 </span>
+                <span>{`${user.l}`}</span>
+              </span>
+              <span>
+                <LastMessageFun selectedConversation={selectedConversation} />
               </span>
             </span>
           </button>
