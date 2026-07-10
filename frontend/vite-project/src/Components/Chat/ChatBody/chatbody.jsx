@@ -42,36 +42,34 @@ function Chatbody({ selectedConversation, messages }) {
             Today
           </span>
         </div>
-        <div className="mt-auto flex flex-col gap-4 pb-2">
-          <div>
-            {[...fetchMessage, ...tempMessagesForThisChat].map((message) => (
+        <div className="mt-auto flex flex-col gap-4 pb-2 font-semibold text-lg">
+          {[...fetchMessage, ...tempMessagesForThisChat].map((message) => (
+            <div
+              key={message.id}
+              className={`flex ${
+                message.senderId === CurrentUser.uid
+                  ? "justify-end"
+                  : "justify-start"
+              }`}
+            >
               <div
-                key={message.id}
-                className={`flex ${
+                className={`max-w-[70%] rounded-lg px-4 py-2 shadow-md ${
                   message.senderId === CurrentUser.uid
-                    ? "justify-end"
-                    : "justify-start"
+                    ? "bg-indigo-600 text-white"
+                    : "bg-white text-gray-800"
                 }`}
               >
-                <div
-                  className={`max-w-[70%] rounded-lg px-4 py-2 shadow-md ${
+                <p className="text-sm">{message.text}</p>
+                <span
+                  className={`mt-1 block text-xs ${
                     message.senderId === CurrentUser.uid
-                      ? "bg-indigo-600 text-white"
-                      : "bg-white text-gray-800"
+                      ? "text-gray-200"
+                      : "text-gray-500"
                   }`}
-                >
-                  <p className="text-sm">{message.text}</p>
-                  <span
-                    className={`mt-1 block text-xs ${
-                      message.senderId === CurrentUser.uid
-                        ? "text-gray-200"
-                        : "text-gray-500"
-                    }`}
-                  ></span>
-                </div>
+                ></span>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
 
           <div className="flex justify-start">
             <div className="flex items-center gap-1 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">
