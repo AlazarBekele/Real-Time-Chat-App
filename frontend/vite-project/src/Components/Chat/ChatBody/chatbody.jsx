@@ -3,8 +3,8 @@ import { db } from "../../../firebase/firebase";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { auth } from "../../../firebase/firebase";
 
-function Chatbody({ selectedConversation }) {
-  const [messages, setMessages] = useState([]);
+function Chatbody({ selectedConversation, messages }) {
+  const [fetchMessage, setfetchMessage] = useState([]);
   if (!selectedConversation) {
     return <h1>Select User!</h1>;
   }
@@ -13,6 +13,10 @@ function Chatbody({ selectedConversation }) {
   const ParticipantUser = selectedConversation;
   const chatID = [CurrentUser.uid, ParticipantUser.uid].sort().join("_");
 
+  // fillter the hook optimistic ui messages data
+  const tempMessagesForThisChat = messages.filter(
+    (messages) => messages.chatID == chatID,
+  );
   const q = query(
     collection(db, "chats", chatID, "messages"),
     orderBy("createdAt", "asc"),
@@ -24,7 +28,7 @@ function Chatbody({ selectedConversation }) {
         id: doc.id,
         ...doc.data(),
       }));
-      setMessages(chatMessages);
+      setfetchMessage(chatMessages);
     });
 
     return () => unsubscribe();
@@ -40,7 +44,7 @@ function Chatbody({ selectedConversation }) {
         </div>
         <div className="mt-auto flex flex-col gap-4 pb-2">
           <div>
-            {messages.map((message) => (
+            {[...fetchMessage, ...tempMessagesForThisChat].map((message) => (
               <div
                 key={message.id}
                 className={`flex ${
@@ -63,9 +67,7 @@ function Chatbody({ selectedConversation }) {
                         ? "text-gray-200"
                         : "text-gray-500"
                     }`}
-                  >
-                    {message.createdAt?.toDate().toLocaleTimeString()}
-                  </span>
+                  ></span>
                 </div>
               </div>
             ))}

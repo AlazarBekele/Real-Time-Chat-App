@@ -24,12 +24,14 @@ function Sidebar({ setSelectedConversation, selectedConversation }) {
         ...doc.data(),
       }));
 
+      // list all users except the current logged in
       const filteredUsers = userList.filter(
         (user) => user.uid !== auth.currentUser.uid,
       );
 
       setUsers(filteredUsers);
     };
+    console.log("Sidebar: ", users);
 
     getUsers();
   }, []);

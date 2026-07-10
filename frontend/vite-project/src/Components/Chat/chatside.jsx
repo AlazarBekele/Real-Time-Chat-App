@@ -7,6 +7,7 @@ import Chatinput from "./Ownerinput/Chatinput";
 import Chatfooter from "./ChatFooter/chatfooter";
 
 function Chatpage({ selectedConversation }) {
+  const [messages, setMessages] = useState([]);
   const [view, setView] = useState("chat");
 
   if (!selectedConversation) {
@@ -43,10 +44,14 @@ function Chatpage({ selectedConversation }) {
             view={view}
             setView={setView}
             selectedConversation={selectedConversation}
+            messages={messages}
           />
         </div>
         <div className="w-full h-[8vh]">
-          <Chatinput selectedConversation={selectedConversation} />
+          <Chatinput
+            selectedConversation={selectedConversation}
+            setMessages={setMessages}
+          />
         </div>
         <div className="w-full h-[4vh]">
           <Chatfooter />
