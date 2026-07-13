@@ -16,6 +16,26 @@ function Sidebar({ setSelectedConversation, selectedConversation }) {
     "https://tse2.mm.bing.net/th/id/OIP.2WwhkFMbYJ0p02JO6S-rHQHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3";
 
   useEffect(() => {
+    const fetchProfile = async () => {
+      const idToken = await auth.currentUser.getIdToken();
+
+      console.log("ID Token:", idToken);
+
+      const response = await fetch("http://127.0.0.1:8000/api/profile/", {
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+        },
+      });
+
+      const data = await response.json();
+
+      console.log("Django Response:", data);
+    };
+
+    fetchProfile();
+  }, []);
+
+  useEffect(() => {
     const getUsers = async () => {
       const querySnapshot = await getDocs(collection(db, "users"));
 
