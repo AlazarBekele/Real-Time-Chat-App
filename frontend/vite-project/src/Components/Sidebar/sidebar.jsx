@@ -21,7 +21,7 @@ function Sidebar({ setSelectedConversation, selectedConversation }) {
 
       console.log("ID Token:", idToken);
 
-      const response = await fetch("http://127.0.0.1:8000/api/profile/", {
+      const response = await fetch("http://localhost:8000/api/profile/", {
         headers: {
           Authorization: `Bearer ${idToken}`,
         },

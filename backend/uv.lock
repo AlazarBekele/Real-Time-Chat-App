@@ -41,6 +41,7 @@ dependencies = [
     { name = "django-rest-framework" },
     { name = "djangorestframework" },
     { name = "firebase-admin" },
+    { name = "requests" },
 ]
 
 [package.metadata]
@@ -52,6 +53,7 @@ requires-dist = [
     { name = "django-rest-framework", specifier = ">=0.1.0" },
     { name = "djangorestframework", specifier = ">=3.17.1" },
     { name = "firebase-admin", specifier = ">=7.5.0" },
+    { name = "requests", specifier = ">=2.34.2" },
 ]
 
 [[package]]

@@ -244,3 +244,6 @@ dist-ssr
 
 # firebase service key
 nexchat-295ba-firebase-adminsdk-fbsvc-f701263ccb.json
+
+# env
+.env

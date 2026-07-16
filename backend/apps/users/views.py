@@ -5,12 +5,10 @@ from rest_framework.response import Response
 # Create your views here.
 @api_view(["GET"])
 def profile(request):
-    authorization = request.headers.get("Authorization")
-    if not authorization:
-        return Response({
-            "error": "Authorization header missing"
-        }, status=401)
-    id_token = authorization.split(" ")[1]
-    return Response ({
-        "token": id_token
+    print("Authorization:", request.headers.get("Authorization"))
+    print("META:", request.META.get("HTTP_AUTHORIZATION"))
+
+    return Response({
+        "authorization": request.headers.get("Authorization"),
+        "meta": request.META.get("HTTP_AUTHORIZATION"),
     })
