@@ -3,6 +3,8 @@ import { Routes, Route, useNavigate } from "react-router-dom";
 import Mainpage from "./Components/Main/mainpage.jsx";
 import LoginPage from "./Components/Authentication/LoginPage/loginpage.jsx";
 import Register from "./Components/Authentication/Registration/registration.jsx";
+// Chapa componet
+import Payment from "./Components/Payment/chapa-pay.jsx";
 
 // Refresh
 import { onAuthStateChanged } from "firebase/auth";
@@ -52,6 +54,7 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/main/payment-chapa" element={<Payment />} />
       </Routes>
     </>
   );

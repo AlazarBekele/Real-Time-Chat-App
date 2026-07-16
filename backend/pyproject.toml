@@ -11,4 +11,6 @@ dependencies = [
     "django-cors-headers>=4.9.0",
     "django-rest-framework>=0.1.0",
     "djangorestframework>=3.17.1",
+    "firebase-admin>=7.5.0",
+    "requests>=2.34.2",
 ]
