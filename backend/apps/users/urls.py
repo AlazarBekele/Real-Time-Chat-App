@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import profile
+from .views import profile, payment
 
 urlpatterns = [
-    path ('profile/', profile)
+    path ('profile/', profile),
+    path ('payment/', payment)
 ]

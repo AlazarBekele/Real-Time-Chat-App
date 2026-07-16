@@ -12,3 +12,10 @@ def profile(request):
         "authorization": request.headers.get("Authorization"),
         "meta": request.META.get("HTTP_AUTHORIZATION"),
     })
+
+@api_view(["POST"])
+def payment(request):
+
+    return Response({
+        "message" : "This is chapa api endpoints"
+    })
