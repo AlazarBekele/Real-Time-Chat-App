@@ -17,5 +17,5 @@ def profile(request):
 def payment(request):
 
     return Response({
-        "message" : "This is chapa api endpoints"
+        "message": "This is chapa api endpoints"
     })
