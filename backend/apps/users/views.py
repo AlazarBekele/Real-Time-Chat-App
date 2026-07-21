@@ -6,6 +6,9 @@ from firebase_admin import auth
 # import the model comtain User
 from apps.users.models import User
 
+# serializer
+from apps.users.serializers import UserSerializer
+
 # Create your views here.
 @api_view(["GET"])
 def profile(request):
@@ -43,6 +46,13 @@ def profile(request):
         "email": email,
         "email_verified": email_verified
     })
+
+@api_view(["GET"])
+def users(request):
+    users = User.objects.all()
+    serializers = UserSerializer(users, many=True)
+
+    return Response(serializers.data)
 
 @api_view(["POST"])
 def payment(request):
